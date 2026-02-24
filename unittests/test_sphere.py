@@ -1,7 +1,7 @@
 import unittest
 import math
 from unittest.mock import patch, Mock
-from lesson_09.homework_09_2 import Sphere, calculate_volume_and_log, SimpleLogger
+from lesson_09.homework_09_2 import Sphere, calculate_volume_and_log_old, SimpleLogger
 
 
 class TestSphere(unittest.TestCase):
@@ -46,7 +46,7 @@ class TestSphere(unittest.TestCase):
     def test_calculate_and_log(self):
         sphere = Sphere(radius=2)
         logger = SimpleLogger()
-        expected_volume = calculate_volume_and_log(sphere, logger)
+        expected_volume = calculate_volume_and_log_old(sphere, logger)
         expected_message = f'Object: {sphere}, volume is: {sphere.volume()}'
 
         self.assertEqual(logger.last_message, expected_message)
