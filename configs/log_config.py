@@ -17,23 +17,26 @@ def setup_logging():
 
     console = Console(width=150)
 
-    logging.basicConfig(
-        level=logging.DEBUG,
-        # format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-        # format = "%(message)s",
-        handlers=[
-            RichHandler(
-                console=console,
-                show_time=True,
-                show_level=True,
-                show_path=True,
-                rich_tracebacks=True,
-                markup=True,
-                tracebacks_code_width=False),
-            logging.FileHandler(log_file)
-            # logging.StreamHandler()
-        ]
+    console_handler = RichHandler(
+        console=console,
+        show_time=True,
+        show_level=True,
+        show_path=True,
+        rich_tracebacks=True,
+        markup=True,
+        tracebacks_code_width=False)
+
+    file_handler = logging.FileHandler(log_file)
+    file_formatter = logging.Formatter(
+        "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
     )
+    file_handler.setFormatter(file_formatter)
+
+    logger = logging.getLogger()
+    logger.setLevel(logging.DEBUG)
+
+    logger.addHandler(console_handler)
+    logger.addHandler(file_handler)
 
     for handler in logging.getLogger().handlers:
         handler.addFilter(SensitiveDataFilter())
