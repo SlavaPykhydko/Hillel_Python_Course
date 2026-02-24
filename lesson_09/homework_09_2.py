@@ -72,10 +72,10 @@ def calculate_volume_and_log(obj, logger=None):
 logger_old = SimpleLogger()
 
 sphere_1 = Sphere(radius=2)
-cube = Cube(side_length=3)
+# cube = Cube(side_length=3)
 # calculate_volume_and_log_old(sphere_1, logger_old)
 calculate_volume_and_log(sphere_1, logger)
-cube_1 = Cube(side_length=3)
+# cube_1 = Cube(side_length=3)
 # calculate_volume_and_log_old(cube_1, logger_old)
-cylinder_1 = Cylinder(radius=2, height=3)
+# cylinder_1 = Cylinder(radius=2, height=3)
 # calculate_volume_and_log_old(cylinder_1, logger_old)
