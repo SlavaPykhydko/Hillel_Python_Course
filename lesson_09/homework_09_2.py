@@ -3,8 +3,9 @@ import logging
 from configs.log_config import setup_logging
 
 setup_logging()
-
 logger = logging.getLogger(__name__)
+
+secret="something"
 
 class SimpleLogger:
     def __init__(self):
@@ -15,7 +16,7 @@ class SimpleLogger:
         print(f"LOG: {self.last_message}")
 
 class Sphere:
-    def __init__(self, radius, secret):
+    def __init__(self, radius):
         if not isinstance(radius, (int, float)):
             raise TypeError("Radius must be a number")
 
@@ -23,9 +24,9 @@ class Sphere:
             raise ValueError("Radius must be positive")
 
         self.radius = radius
-        self.secret = secret
+
         logger.debug(f"All conditions were met. Sphere with radius {self.radius} was created.")
-        logger.info(f"just for testing secret word secret={self.secret}")
+        logger.info(f"just for testing secret word secret={secret}")
 
     def volume(self):
         logger.info(f"For volume calculation, it was used formula (4/3) * math.pi * radius**3 ")
@@ -70,7 +71,7 @@ def calculate_volume_and_log(obj, logger=None):
 
 logger_old = SimpleLogger()
 
-sphere_1 = Sphere(radius=2, secret="something")
+sphere_1 = Sphere(radius=2)
 cube = Cube(side_length=3)
 # calculate_volume_and_log_old(sphere_1, logger_old)
 calculate_volume_and_log(sphere_1, logger)
