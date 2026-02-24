@@ -1,7 +1,7 @@
 import unittest
 import math
 from unittest.mock import patch, Mock
-from lesson_09.homework_09_2 import Sphere, calculate_volume_and_log_old, SimpleLogger
+from lesson_09.homework_09_2 import Sphere, calculate_volume_and_log_old, SimpleLogger, calculate_volume_and_log, logger
 
 
 class TestSphere(unittest.TestCase):
@@ -45,11 +45,11 @@ class TestSphere(unittest.TestCase):
 
     def test_calculate_and_log(self):
         sphere = Sphere(radius=2)
-        logger = SimpleLogger()
-        expected_volume = calculate_volume_and_log_old(sphere, logger)
+        logger_old = SimpleLogger()
+        expected_volume = calculate_volume_and_log_old(sphere, logger_old)
         expected_message = f'Object: {sphere}, volume is: {sphere.volume()}'
 
-        self.assertEqual(logger.last_message, expected_message)
+        self.assertEqual(logger_old.last_message, expected_message)
         self.assertEqual(expected_volume, sphere.volume())
 
         # mock_obj = Mock()
@@ -65,6 +65,18 @@ class TestSphere(unittest.TestCase):
         # mock_logger.log.assert_called_once_with(
         #     "Object: Sphere(radius=2), volume is: 50"
         # )
+
+    def test_log_for_sphere(self):
+        with self.assertLogs(logger=logger, level='DEBUG') as cm:
+            sphere = Sphere(radius=2)
+            expected_message = f'Object: {sphere}, volume is: {sphere.volume()}'
+            expected_volume = calculate_volume_and_log(sphere, logger)
+
+        for el in cm.records:
+            print(el)
+        print(len(cm.records))
+
+        # self.assertEqual(4, len(cm.records))
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
