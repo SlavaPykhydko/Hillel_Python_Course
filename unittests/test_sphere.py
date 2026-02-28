@@ -72,9 +72,14 @@ class TestSphere(unittest.TestCase):
             expected_message = f'Object: {sphere}, volume is: {sphere.volume()}'
             expected_volume = calculate_volume_and_log(sphere, logger)
 
-        for el in cm.records:
-            print(el)
-        print(len(cm.records))
+        # for el in cm.records:
+        #     print(el)
+        # print(len(cm.records))
+        self.assertEqual(len(cm.records), 5)
+        self.assertIn(expected_message, cm.output[4])
+        self.assertIn("For volume calculation, it was used formula (4/3) * math.pi * radius**3 ", cm.output[3])
+        self.assertIn("All conditions were met. Sphere with radius 2 was created.", cm.output[0])
+        self.assertIn("just for testing secret word secret=", cm.output[1])
 
         # self.assertEqual(4, len(cm.records))
 
